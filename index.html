@@ -35,9 +35,16 @@
         100% { transform: translateY(-100vh) scale(0.1); opacity: 0; }
       }
 
-      @keyframes float-ambient {
-        0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(10px, -10px); }
+      /* 
+        Rhythmic Text Pulse (2s Cycle)
+        0-1s: Fade out/Blur (Clarity decreases)
+        1-2s: Fade in/Focus (Clarity recovers)
+        Note: Opacity does not go to 0.
+      */
+      @keyframes rhythmic-pulse {
+        0% { opacity: 1; filter: blur(0px); transform: scale(1); }
+        50% { opacity: 0.3; filter: blur(4px); transform: scale(0.95); }
+        100% { opacity: 1; filter: blur(0px); transform: scale(1); }
       }
 
       .animate-cosmic-breathe {
@@ -46,6 +53,10 @@
       
       .animate-star-launch {
         animation: star-float 3s ease-in forwards;
+      }
+      
+      .animate-rhythmic-pulse {
+        animation: rhythmic-pulse 2s infinite ease-in-out;
       }
 
       .glass-panel {
